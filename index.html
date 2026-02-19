@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atharva Karpe | Senior Salesforce Developer</title>
+<meta name="description" content="5x Certified Senior Salesforce Developer — Sales Cloud, Service Cloud, Health Cloud, Experience Cloud, Marketing Cloud & OmniStudio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#030712;--card:rgba(255,255,255,.03);--border:rgba(255,255,255,.06);--blue:#3b82f6;--purple:#8b5cf6;--cyan:#06b6d4;--text:#d1d5db;--muted:#6b7280;--light:#93c5fd}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#1e293b transparent}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;padding:0}
+
+/* ========= NAV ========= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .35s}
+.nav.scrolled{background:rgba(3,7,18,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo span{-webkit-text-fill-color:var(--muted);font-weight:300}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:8px 14px;font-size:13px;color:var(--muted);border-radius:8px;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(59,130,246,.12)}
+.menu-btn{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.mobile-menu{display:none;flex-direction:column;padding:0 24px 16px;background:rgba(3,7,18,.98)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:14px 16px;font-size:15px;color:var(--muted);border-radius:8px}
+.mobile-menu a:hover{color:#fff}
+@media(max-width:768px){.nav-links{display:none}.menu-btn{display:block}}
+
+/* ========= HERO ========= */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:100px 24px 60px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(59,130,246,.08) 0%,transparent 60%),radial-gradient(ellipse at 70% 80%,rgba(139,92,246,.06) 0%,transparent 60%)}
+.hero-orb{position:absolute;top:18%;left:18%;width:420px;height:420px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));opacity:.12;filter:blur(90px);animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.05)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-content{position:relative;text-align:center;max-width:780px;width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;font-size:13px;color:var(--light);background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);margin-bottom:32px}
+.badge-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;animation:blink 2s infinite}
+.hero h1{font-size:clamp(42px,8vw,76px);font-weight:800;line-height:1.08;margin-bottom:14px}
+.grad{background:linear-gradient(135deg,var(--blue),var(--purple),#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .sub{font-size:clamp(18px,3vw,26px);color:var(--muted);font-weight:300;margin-bottom:8px}
+.hero .desc{font-size:15px;color:#4b5563;max-width:600px;margin:0 auto 40px;line-height:1.75}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:580px;margin:0 auto 40px}
+.metric{padding:18px 8px;border-radius:14px;background:var(--card);border:1px solid var(--border);text-align:center;transition:transform .2s}
+.metric:hover{transform:translateY(-3px)}
+.metric-num{font-size:24px;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.metric-label{font-size:10.5px;color:var(--muted);margin-top:4px}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 34px;border-radius:12px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:all .25s;display:inline-block}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{color:#fff;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 4px 24px rgba(59,130,246,.25)}
+.btn-s{color:var(--text);background:var(--card);border:1px solid var(--border)}
+@media(max-width:500px){.metrics{grid-template-columns:repeat(2,1fr)}}
+
+/* ========= SECTIONS ========= */
+.section{padding:100px 24px}
+.section.alt{background:rgba(255,255,255,.008)}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-inner.narrow{max-width:820px}
+.sec-inner.mid{max-width:700px}
+h2.sec-title{font-size:34px;font-weight:800;margin-bottom:8px}
+.sec-line{width:64px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--purple));margin-bottom:36px}
+.sec-line.center{margin-left:auto;margin-right:auto}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease}
+.fade.show{opacity:1;transform:translateY(0)}
+
+/* ========= ABOUT ========= */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:18px;font-size:14.5px}
+.cloud-list{display:flex;flex-direction:column;gap:10px}
+.cloud-item{display:flex;align-items:flex-start;gap:14px;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--border);transition:transform .2s}
+.cloud-item:hover{transform:translateX(6px)}
+.cloud-icon{font-size:26px;flex-shrink:0}
+.cloud-name{font-size:13.5px;font-weight:600;color:#fff}
+.cloud-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+
+/* ========= SKILLS ========= */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill-card{padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--border);transition:transform .2s}
+.skill-card:hover{transform:translateY(-4px)}
+.skill-cat{font-size:13px;font-weight:700;color:var(--light);margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:5px 11px;font-size:11.5px;border-radius:6px;background:rgba(59,130,246,.1);color:#bfdbfe;border:1px solid rgba(59,130,246,.12);transition:all .2s}
+.tag:hover{background:rgba(59,130,246,.2)}
+@media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.skills-grid{grid-template-columns:1fr}}
+
+/* ========= TIMELINE ========= */
+.timeline{position:relative}
+.timeline::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--blue),var(--purple),var(--cyan))}
+.tl-item{position:relative;padding-left:52px;padding-bottom:44px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:10px;top:8px;width:14px;height:14px;border-radius:50%;border:2.5px solid;background:var(--bg)}
+.tl-card{padding:28px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tl-role{font-size:17px;font-weight:700;color:#fff}
+.tl-badge{font-size:11.5px;padding:5px 14px;border-radius:50px;font-weight:500}
+.tl-company{font-size:13.5px;color:var(--muted);margin-bottom:18px}
+.tl-list li{font-size:13px;color:var(--muted);padding-left:18px;position:relative;margin-bottom:10px;line-height:1.65}
+.tl-list li::before{content:'▹';position:absolute;left:0;font-weight:700}
+.tl-list li strong{color:#e5e7eb;font-weight:600}
+
+/* ========= PROJECTS ========= */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.proj-card{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--border);transition:transform .25s}
+.proj-card:hover{transform:translateY(-5px)}
+.proj-bar{height:3px}
+.proj-body{padding:26px}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px}
+.proj-title{font-size:17px;font-weight:700;color:#fff}
+.proj-metric{font-size:11.5px;font-weight:600;padding:5px 14px;border-radius:50px;background:rgba(59,130,246,.12);color:var(--light);white-space:nowrap}
+.proj-desc{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{padding:4px 11px;font-size:11px;border-radius:6px;background:rgba(255,255,255,.05);color:#9ca3af;border:1px solid rgba(255,255,255,.08)}
+@media(max-width:700px){.proj-grid{grid-template-columns:1fr}}
+
+/* ========= CERTS ========= */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cert-card{padding:26px;border-radius:14px;text-align:center;background:var(--card);border:1px solid var(--border);transition:transform .2s}
+.cert-card:hover{transform:translateY(-4px)}
+.cert-icon{font-size:34px;margin-bottom:12px}
+.cert-name{font-size:14px;font-weight:600;color:#fff}
+.cert-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.ranger-box{margin-top:28px;padding:28px;border-radius:14px;text-align:center;background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(139,92,246,.08));border:1px solid rgba(59,130,246,.15)}
+@media(max-width:500px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ========= CONTACT ========= */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:620px;margin:0 auto}
+.contact-card{padding:28px;border-radius:14px;text-align:center;background:var(--card);border:1px solid var(--border);transition:transform .2s;display:block}
+.contact-card:hover{transform:translateY(-4px)}
+.contact-icon{font-size:30px;margin-bottom:12px}
+.contact-label{font-size:14px;font-weight:600;color:#fff}
+.contact-val{font-size:11.5px;color:var(--muted);margin-top:6px;word-break:break-all}
+@media(max-width:600px){.contact-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{padding:32px 24px;text-align:center;border-top:1px solid var(--border)}
+footer p{font-size:13px;color:#374151}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo">AK<span>.dev</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#certs">Certifications</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+    <a href="#experience">Experience</a><a href="#projects">Projects</a>
+    <a href="#certs">Certifications</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span>Available for new opportunities</div>
+    <h1>Atharva <span class="grad">Karpe</span></h1>
+    <p class="sub">Senior Salesforce Developer</p>
+    <p class="desc">5x Certified &middot; Multi-Cloud Specialist &middot; Building scalable enterprise solutions across Sales, Service, Health, Experience, Marketing Cloud &amp; OmniStudio</p>
+    <div class="metrics">
+      <div class="metric"><div class="metric-num">60%</div><div class="metric-label">Manual Effort Reduced</div></div>
+      <div class="metric"><div class="metric-num">50+</div><div class="metric-label">Client Demos Led</div></div>
+      <div class="metric"><div class="metric-num">4.9/5</div><div class="metric-label">Satisfaction Score</div></div>
+      <div class="metric"><div class="metric-num">5x</div><div class="metric-label">SF Certified</div></div>
+    </div>
+    <div class="btns">
+      <a href="#projects" class="btn btn-p">View My Work</a>
+      <a href="#contact" class="btn btn-s">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="sec-inner fade">
+    <h2 class="sec-title">About Me</h2>
+    <div class="sec-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a Senior Salesforce Developer with 3+ years of experience building enterprise-grade solutions that actually make a difference. From healthcare platforms handling 50K+ patient records to financial KYC systems that cut onboarding time by 70% — I focus on writing clean, performant code that scales.</p>
+        <p>My sweet spot is complex multi-cloud implementations where I get to work across the full Salesforce ecosystem — Apex backend logic, LWC frontend components, MuleSoft integrations, and OmniStudio orchestrations. I take pride in achieving 100% code coverage, not as a checkbox, but because I believe in code quality.</p>
+        <p>When I'm not coding, I'm mentoring junior developers, leading client demos, or earning my next Salesforce certification. Currently at 5 certifications and counting.</p>
+      </div>
+      <div>
+        <h3 style="font-size:17px;font-weight:600;margin-bottom:16px">Salesforce Clouds I Work With</h3>
+        <div class="cloud-list">
+          <div class="cloud-item"><span class="cloud-icon">💰</span><div><div class="cloud-name">Sales Cloud</div><div class="cloud-desc">Opportunity management, Lead routing, CPQ, Pipeline optimization</div></div></div>
+          <div class="cloud-item"><span class="cloud-icon">🎧</span><div><div class="cloud-name">Service Cloud</div><div class="cloud-desc">Case management, Omni-Channel, Knowledge Base, Entitlements</div></div></div>
+          <div class="cloud-item"><span class="cloud-icon">🏥</span><div><div class="cloud-name">Health Cloud</div><div class="cloud-desc">Patient 360, Care Plans, HL7/FHIR integrations, Care Teams</div></div></div>
+          <div class="cloud-item"><span class="cloud-icon">🌐</span><div><div class="cloud-name">Experience Cloud</div><div class="cloud-desc">Customer portals, Partner communities, CMS, Self-service</div></div></div>
+          <div class="cloud-item"><span class="cloud-icon">📧</span><div><div class="cloud-name">Marketing Cloud</div><div class="cloud-desc">Journey Builder, Email Studio, Automation Studio, AMPscript</div></div></div>
+          <div class="cloud-item"><span class="cloud-icon">⚡</span><div><div class="cloud-name">OmniStudio</div><div class="cloud-desc">OmniScripts, DataRaptors, Integration Procedures, FlexCards</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="section alt" id="skills">
+  <div class="sec-inner fade">
+    <h2 class="sec-title">Technical Skills</h2>
+    <div class="sec-line"></div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-cat">Development</div><div class="tags"><span class="tag">Apex</span><span class="tag">LWC</span><span class="tag">Aura</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Visualforce</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Integration</div><div class="tags"><span class="tag">REST API</span><span class="tag">SOAP API</span><span class="tag">MuleSoft</span><span class="tag">OAuth 2.0</span><span class="tag">Named Credentials</span><span class="tag">Canvas Apps</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Automation</div><div class="tags"><span class="tag">Flows</span><span class="tag">Process Builder</span><span class="tag">Approval Processes</span><span class="tag">Validation Rules</span><span class="tag">Assignment Rules</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Data &amp; Events</div><div class="tags"><span class="tag">SOQL</span><span class="tag">SOSL</span><span class="tag">SQL</span><span class="tag">Data Loader</span><span class="tag">Bulk API</span><span class="tag">Platform Events</span><span class="tag">CDC</span></div></div>
+      <div class="skill-card"><div class="skill-cat">DevOps &amp; CI/CD</div><div class="tags"><span class="tag">Git</span><span class="tag">Salesforce DX</span><span class="tag">Copado</span><span class="tag">VS Code</span><span class="tag">Scratch Orgs</span><span class="tag">Change Sets</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Security</div><div class="tags"><span class="tag">Profiles</span><span class="tag">Roles</span><span class="tag">Permission Sets</span><span class="tag">Sharing Rules</span><span class="tag">FLS</span><span class="tag">OWD</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Performance</div><div class="tags"><span class="tag">Bulkification</span><span class="tag">Governor Limits</span><span class="tag">Batch Apex</span><span class="tag">Queueable</span><span class="tag">Future</span><span class="tag">Scheduled</span></div></div>
+      <div class="skill-card"><div class="skill-cat">AI &amp; Analytics</div><div class="tags"><span class="tag">Einstein AI</span><span class="tag">Agentforce</span><span class="tag">CRM Analytics</span><span class="tag">Reports</span><span class="tag">Dashboards</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="section" id="experience">
+  <div class="sec-inner narrow fade">
+    <h2 class="sec-title">Experience</h2>
+    <div class="sec-line"></div>
+    <div class="timeline">
+
+      <!-- Role 1 -->
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#3b82f6"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Senior Member of Technical Staff</div>
+            <span class="tl-badge" style="background:rgba(59,130,246,.15);color:#3b82f6">Jan 2025 – Present</span>
+          </div>
+          <div class="tl-company">Hexaview Technologies Pvt. Ltd.</div>
+          <ul class="tl-list">
+            <li style="--c:#3b82f6">Built third-party <strong>KYC integrations</strong> using Apex &amp; REST APIs — reduced verification time by <strong>35%</strong></li>
+            <li>Developed <strong>real-time data sync</strong> using Platform Events &amp; CDC across 4 external systems</li>
+            <li>Integrated lending platforms via <strong>MuleSoft Anypoint &amp; Canvas Apps</strong> — cut processing time by 40%</li>
+            <li>Delivered <strong>Health Cloud</strong> implementations with Patient 360, Care Plans, HL7/FHIR interoperability</li>
+            <li>Built <strong>OmniStudio solutions</strong> — OmniScripts, DataRaptors, Integration Procedures, FlexCards</li>
+            <li>Refactored Apex triggers &amp; batch jobs — <strong>25% performance gain</strong>, cleared security reviews</li>
+            <li>Achieved <strong>100% code coverage</strong> using HttpCalloutMock &amp; StubAPI frameworks</li>
+            <li>Mentored <strong>5 junior developers</strong> — improved sprint velocity by 20%</li>
+            <li>Led <strong>50+ client demos</strong> for C-suite stakeholders — maintained 4.9/5 satisfaction score</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#8b5cf6"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Application Engineer</div>
+            <span class="tl-badge" style="background:rgba(139,92,246,.15);color:#8b5cf6">Feb 2023 – Jan 2025</span>
+          </div>
+          <div class="tl-company">Hexaview Technologies Pvt. Ltd.</div>
+          <ul class="tl-list">
+            <li>Built secure <strong>REST API services</strong> for credit scoring — reduced manual effort by <strong>60%</strong></li>
+            <li>Integrated <strong>.NET/Java apps</strong> using Named Credentials, OAuth 2.0, and async Apex patterns</li>
+            <li>Developed reusable <strong>LWC component library</strong> — adopted across 10+ enterprise projects</li>
+            <li>Built <strong>Marketing Cloud journeys</strong> — 20% lead conversion lift, 18% engagement increase</li>
+            <li>Delivered <strong>Health Cloud</strong> for diagnostics org with patient intake Flows &amp; HL7 integrations</li>
+            <li>Configured <strong>Experience Cloud portals</strong> with custom LWC for 2,000+ external users</li>
+            <li>Set up <strong>Service Cloud</strong> end-to-end — Omni-Channel, Knowledge, Entitlements — 30% faster resolution</li>
+            <li>Optimized <strong>batch Apex</strong> for 1M+ records — 30% throughput improvement</li>
+            <li>Streamlined <strong>CI/CD</strong> with Salesforce DX &amp; Copado — 50% fewer deployment errors</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Role 3 -->
+      <div class="tl-item">
+        <div class="tl-dot" style="border-color:#06b6d4"></div>
+        <div class="tl-card">
+          <div class="tl-top">
+            <div class="tl-role">Associate Application Engineer</div>
+            <span class="tl-badge" style="background:rgba(6,182,212,.15);color:#06b6d4">Aug 2022 – Feb 2023</span>
+          </div>
+          <div class="tl-company">Hexaview Technologies Pvt. Ltd.</div>
+          <ul class="tl-list">
+            <li>Provided production support for <strong>500+ users</strong> — maintained 99.5% uptime</li>
+            <li>Resolved <strong>100+ technical incidents</strong> — reduced avg resolution time by 25%</li>
+            <li>Automated <strong>lead routing &amp; approval processes</strong> — saved 50+ hours/month</li>
+            <li>Configured <strong>role hierarchy, profiles, permission sets</strong>, and sharing rules</li>
+            <li>Built <strong>reports &amp; dashboards</strong> for pipeline and team performance visibility</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section alt" id="projects">
+  <div class="sec-inner fade">
+    <h2 class="sec-title">Key Projects</h2>
+    <div class="sec-line"></div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="proj-bar" style="background:linear-gradient(90deg,#0ea5e9,#6366f1)"></div>
+        <div class="proj-body">
+          <div class="proj-top"><div class="proj-title">Healthcare Platform</div><span class="proj-metric">50K+ Patients</span></div>
+          <p class="proj-desc">Complete patient management system with Patient 360 views, Care Plans, OmniScript-driven intake workflows, DataRaptor transformations, and HL7/FHIR lab integrations.</p>
+          <div class="proj-tags"><span class="proj-tag">Health Cloud</span><span class="proj-tag">OmniStudio</span><span class="proj-tag">HL7</span><span class="proj-tag">FHIR</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar" style="background:linear-gradient(90deg,#f59e0b,#ef4444)"></div>
+        <div class="proj-body">
+          <div class="proj-top"><div class="proj-title">Financial KYC Platform</div><span class="proj-metric">70% Faster Onboarding</span></div>
+          <p class="proj-desc">End-to-end KYC verification system integrating 3 third-party identity providers via MuleSoft and REST APIs. Reduced customer onboarding from 5 days to 1.5 days.</p>
+          <div class="proj-tags"><span class="proj-tag">Sales Cloud</span><span class="proj-tag">MuleSoft</span><span class="proj-tag">REST API</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar" style="background:linear-gradient(90deg,#10b981,#3b82f6)"></div>
+        <div class="proj-body">
+          <div class="proj-top"><div class="proj-title">Marketing Automation Engine</div><span class="proj-metric">20% Conversion Lift</span></div>
+          <p class="proj-desc">Multi-channel customer journeys with Email Studio, Journey Builder, and Automation Studio. Dynamic AMPscript personalization drove measurable conversion lift.</p>
+          <div class="proj-tags"><span class="proj-tag">Marketing Cloud</span><span class="proj-tag">Journey Builder</span><span class="proj-tag">AMPscript</span></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-bar" style="background:linear-gradient(90deg,#8b5cf6,#ec4899)"></div>
+        <div class="proj-body">
+          <div class="proj-top"><div class="proj-title">Partner &amp; Customer Portal</div><span class="proj-metric">2,000+ Users</span></div>
+          <p class="proj-desc">Branded self-service portal with custom LWC components, knowledge base integration, and Omni-Channel case routing for external partners and customers.</p>
+          <div class="proj-tags"><span class="proj-tag">Experience Cloud</span><span class="proj-tag">LWC</span><span class="proj-tag">Service Cloud</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CERTIFICATIONS ===== -->
+<section class="section" id="certs">
+  <div class="sec-inner mid fade" style="text-align:center">
+    <h2 class="sec-title">Certifications</h2>
+    <div class="sec-line center"></div>
+    <div class="cert-grid">
+      <div class="cert-card"><div class="cert-icon">🏆</div><div class="cert-name">Salesforce</div><div class="cert-sub">Platform Developer I</div></div>
+      <div class="cert-card"><div class="cert-icon">🏆</div><div class="cert-name">Salesforce</div><div class="cert-sub">Platform Developer II</div></div>
+      <div class="cert-card"><div class="cert-icon">🎖️</div><div class="cert-name">Salesforce</div><div class="cert-sub">Certified Associate</div></div>
+      <div class="cert-card"><div class="cert-icon">🤖</div><div class="cert-name">Salesforce</div><div class="cert-sub">AI Associate</div></div>
+      <div class="cert-card"><div class="cert-icon">🤖</div><div class="cert-name">Salesforce</div><div class="cert-sub">AI Specialist</div></div>
+      <div class="cert-card"><div class="cert-icon">🏕️</div><div class="cert-name">Trailhead</div><div class="cert-sub">Ranger Status</div></div>
+    </div>
+    <div class="ranger-box">
+      <div style="font-size:30px;margin-bottom:10px">🏕️</div>
+      <div style="font-weight:700;font-size:17px">Trailhead Ranger</div>
+      <div style="font-size:13.5px;color:var(--muted);margin-top:8px">Multiple Superbadges including Apex Specialist, Process Automation, LWC Specialist &amp; Integration Specialist</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section alt" id="contact">
+  <div class="sec-inner mid fade" style="text-align:center">
+    <h2 class="sec-title">Let's Connect</h2>
+    <div class="sec-line center"></div>
+    <p style="color:var(--muted);max-width:520px;margin:0 auto 40px;font-size:15px;line-height:1.7">I'm actively exploring senior Salesforce developer roles at top consulting firms, product companies, and Salesforce itself. Let's talk.</p>
+    <div class="contact-grid">
+      <a href="mailto:atharva2001karpe@gmail.com" class="contact-card"><div class="contact-icon">📧</div><div class="contact-label">Email</div><div class="contact-val">atharva2001karpe@gmail.com</div></a>
+      <a href="tel:+918208891225" class="contact-card"><div class="contact-icon">📱</div><div class="contact-label">Phone</div><div class="contact-val">+91 820-889-1225</div></a>
+      <a href="https://linkedin.com/in/atharva-karpe-b29a391b4" target="_blank" rel="noopener" class="contact-card"><div class="contact-icon">💼</div><div class="contact-label">LinkedIn</div><div class="contact-val">Connect with me</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Atharva Karpe &middot; Built with passion for Salesforce</p>
+</footer>
+
+<script>
+// Navbar scroll
+window.addEventListener('scroll',function(){
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Mobile menu
+var menuBtn=document.getElementById('menuBtn');
+var mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',function(){
+  var open=mobileMenu.classList.toggle('open');
+  menuBtn.innerHTML=open?'&#10005;':'&#9776;';
+});
+mobileMenu.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click',function(){
+    mobileMenu.classList.remove('open');
+    menuBtn.innerHTML='&#9776;';
+  });
+});
+
+// Active nav
+var sections=document.querySelectorAll('section[id]');
+var navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',function(){
+  var cur='';
+  sections.forEach(function(s){
+    if(window.scrollY>=s.offsetTop-250) cur=s.id;
+  });
+  navLinks.forEach(function(l){
+    l.classList.toggle('active',l.getAttribute('href')==='#'+cur);
+  });
+});
+
+// Fade in on scroll
+var fades=document.querySelectorAll('.fade');
+var obsrv=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting) e.target.classList.add('show');
+  });
+},{threshold:0.12});
+fades.forEach(function(el){obsrv.observe(el)});
+</script>
+</body>
+</html>
