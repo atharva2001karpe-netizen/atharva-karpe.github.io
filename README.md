@@ -48,6 +48,17 @@ _legacy/index.html             the previous single-file site, kept for reference
 .github/workflows/deploy.yml   GitHub Pages deploy on push to main
 ```
 
+## Recruiter features
+
+| Feature | Where | Edit in |
+|---|---|---|
+| **Hiring-for switch**: Technical vs Techno-functional; changes headline, facts, résumé, section order | Hero; share `?for=technical` / `?for=functional` | `modeCopy` in content.js |
+| **Case-study pages**: architecture diagram, stakeholders, illustrative code, result | "Read the case study" buttons; deep link `#case-1`…`#case-7` | `caseDetails` in content.js |
+| **Ask my agent**: Agentforce-style Q&A with a visible Topic → Action trace, answers only from portfolio data | Bottom-right button | `src/js/features/agent.js` |
+| **SOQL console**: query the portfolio (`SELECT Name FROM Project__c WHERE Impact__c > 30`) | `Ctrl+K` or `/`, nav `>_` button | `src/js/features/console.js` |
+| **Proof + testimonials**: hidden until you add links / real quotes | Proof section | `links`, `testimonials` in content.js |
+| **Analytics**: GoatCounter, off until configured | n/a | `links.goatcounter` |
+
 ## How the scene follows the page
 
 Each section declares what the particles should do:

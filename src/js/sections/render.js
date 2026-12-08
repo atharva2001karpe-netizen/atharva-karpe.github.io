@@ -25,10 +25,8 @@ const counter = (f) => f.text
 export function renderAll() {
   const P = C.profile;
 
-  // hero
-  document.querySelector('[data-rotator]').dataset.items = JSON.stringify(P.rotator);
-  $('heroFacts').innerHTML = C.facts.map((f) => `
-    <div class="fact"><dt>${esc(f.label)}</dt><dd>${counter({ ...f, value: f.certCount ? C.certifications.length : f.value })}</dd></div>`).join('');
+  // hero copy + facts are applied per hiring mode (features/mode.js)
+
 
   // marquee (doubled for a seamless loop)
   const mq = C.marquee.map((m, i) => `<span class="${i % 3 === 0 ? 'hl' : ''}">${esc(m)}</span><i class="star">✦</i>`).join('');
@@ -90,7 +88,10 @@ export function renderAll() {
         <div><h4 class="mono">What I built</h4><p>${esc(p.built)}</p></div>
         <div><h4 class="mono">Result</h4><p>${esc(p.result)}</p></div>
       </div>
-      <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+      <div class="case-foot">
+        <div class="chips">${p.stack.map((s) => `<span>${esc(s)}</span>`).join('')}</div>
+        <button type="button" class="case-open" data-case="${i}" data-cursor="Read"><span>Read the case study</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></button>
+      </div>
     </article>`).join('');
 
   // customers
@@ -173,11 +174,44 @@ export function renderAll() {
   $('contactLinks').innerHTML = [
     ['LinkedIn', 'Connect', P.linkedin, true],
     ['Call', P.phone, P.phoneHref, false],
-    ['Resume', 'PDF', P.resume, true],
+    ['Resume', 'PDF', C.modeCopy.technical.resume, true],
   ].map(([t, s, h, blank]) => `
-    <a href="${esc(h)}" ${blank ? 'target="_blank" rel="noopener"' : ''} data-magnetic=".25" data-cursor="Open">
+    <a href="${esc(h)}" ${blank ? 'target="_blank" rel="noopener"' : ''} ${t === 'Resume' ? 'data-resume' : ''} data-magnetic=".25" data-cursor="Open">
       <span class="cl-t">${esc(t)}</span><span class="cl-s">${esc(s)}</span>${arrow}
     </a>`).join('');
   $('footLoc').textContent = `${P.location} · ${P.openTo}`;
   $('yr').textContent = new Date().getFullYear();
+}
+
+/** Hero facts for the active hiring mode. */
+export function renderFacts(list) {
+  $('heroFacts').innerHTML = list.map((f) => `
+    <div class="fact"><dt>${esc(f.label)}</dt><dd>${counter({ ...f, value: f.certCount ? C.certifications.length : f.value })}</dd></div>`).join('');
+}
+
+/** Verifiable proof + testimonials. Anything unset in content.js stays hidden. */
+export function renderProof() {
+  const L = C.links;
+  const items = [
+    L.demoVideo && ['Watch', 'A 90-second agent demo', 'Agentforce agent built in a dev org, start to finish.', L.demoVideo, 'play'],
+    L.certVerify && ['Verify', `${C.certifications.length} certifications`, 'Check every credential on Salesforce’s official verification page.', L.certVerify, 'check'],
+    L.trailhead && ['Explore', 'Trailhead profile', 'Ranks, superbadges and badges, live from Trailhead.', L.trailhead, 'mountain'],
+    L.github && ['Read', 'Code on GitHub', 'Public Apex and LWC samples: frameworks and patterns I use.', L.github, 'code'],
+  ].filter(Boolean);
+  const ICON = {
+    play: '<circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/>',
+    check: '<path d="M12 2l3 2.2 3.7-.3 1.1 3.5 3 2.1-1.2 3.5 1.2 3.5-3 2.1-1.1 3.5-3.7-.3L12 24l-3-2.2-3.7.3-1.1-3.5-3-2.1 1.2-3.5L1.2 9.5l3-2.1 1.1-3.5 3.7.3z" transform="scale(.9) translate(1.3 0)"/><path d="M8 12.5l2.6 2.5L16 9.5"/>',
+    mountain: '<path d="M2 20l7-12 4 6 3-4 6 10z"/>',
+    code: '<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+  };
+  const T = C.testimonials;
+  const sec = $('proof');
+  if (!items.length && !T.length) { sec.hidden = true; return; }
+  $('proofCards').innerHTML = items.map(([verb, title, text, href, ic]) => `
+    <a class="proof-card spot" href="${esc(href)}" target="_blank" rel="noopener" data-cursor="${esc(verb)}">
+      <svg viewBox="0 0 24 24" aria-hidden="true">${ICON[ic]}</svg>
+      <span class="mono">${esc(verb)} ↗</span><b>${esc(title)}</b><p>${esc(text)}</p>
+    </a>`).join('');
+  $('quotes').innerHTML = T.map((t) => `
+    <figure class="quote spot"><blockquote>“${esc(t.quote)}”</blockquote><figcaption><b>${esc(t.name)}</b><span>${esc(t.role)}</span></figcaption></figure>`).join('');
 }

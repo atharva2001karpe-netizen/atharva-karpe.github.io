@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import { app } from '../core/app.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -117,16 +118,30 @@ export function syncScene(scene) {
 }
 
 /* ---------------------------------------------------------- hero intro */
-export function heroIntro({ reduce }) {
-  const title = $('#hero-title');
-  title.classList.add('ready');
-  if (reduce) return;
-  SplitText.create(title, {
+let heroSplit = null;
+function splitHero(title) {
+  heroSplit = SplitText.create(title, {
     type: 'lines,words',
     mask: 'lines',
     autoSplit: true,
     onSplit: (self) => gsap.from(self.words, { yPercent: 120, rotate: 4, duration: 1.4, stagger: 0.045, ease: 'expo.out' }),
   });
+}
+
+/** Swap the hero headline (mode switch) and animate the new words in. */
+export function replayHero(html) {
+  const title = $('#hero-title');
+  heroSplit?.revert();
+  heroSplit = null;
+  title.innerHTML = html;
+  if (!app.reduce) splitHero(title);
+}
+
+export function heroIntro({ reduce }) {
+  const title = $('#hero-title');
+  title.classList.add('ready');
+  if (reduce) return;
+  splitHero(title);
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.hero-anim', { y: 26, opacity: 0, duration: 1.1, stagger: 0.09 }, 0.35)
     .from('.hero-facts .fact', { y: 20, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.7)
@@ -143,7 +158,7 @@ export function heroIntro({ reduce }) {
   });
 }
 
-function countUp(el, delay = 0) {
+export function countUp(el, delay = 0) {
   const to = parseFloat(el.dataset.count);
   const dec = parseInt(el.dataset.dec || '0', 10);
   const pre = el.dataset.prefix || '';
@@ -178,7 +193,7 @@ export function initScrollAnimations({ reduce, lenis }) {
       }),
     });
   });
-  gsap.utils.toArray('.sec-index, .sec-note, .sec-lede, .h3, .muted, .next-lede, .contact-lede').forEach((el) => {
+  gsap.utils.toArray('.sec-index, .sec-note, .sec-lede, main .h3, main p.muted, .next-lede, .contact-lede').forEach((el) => {
     gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
 

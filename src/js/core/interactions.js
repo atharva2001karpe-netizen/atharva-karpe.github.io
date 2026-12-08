@@ -82,13 +82,15 @@ export function scramble(el, text, duration = 900) {
 export function initRotator(reduce) {
   const el = document.querySelector('[data-rotator]');
   if (!el) return;
-  const items = JSON.parse(el.dataset.items || '[]');
-  if (!items.length) return;
   let i = 0;
-  el.textContent = items[0];
+  let src = el.dataset.items;
   if (reduce) return;
   setInterval(() => {
     if (document.hidden) return;
+    // Phrases can change with the hiring mode; restart when they do.
+    if (el.dataset.items !== src) { src = el.dataset.items; i = 0; return; }
+    const items = JSON.parse(src || '[]');
+    if (!items.length) return;
     i = (i + 1) % items.length;
     scramble(el, items[i]);
   }, 3200);

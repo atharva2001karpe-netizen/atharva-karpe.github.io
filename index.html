@@ -11,7 +11,11 @@
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://atharva2001karpe-netizen.github.io/atharva-karpe.github.io/" />
   <meta property="og:image" content="https://atharva2001karpe-netizen.github.io/atharva-karpe.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Atharva Karpe, Salesforce Technical Consultant and Senior Developer" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://atharva2001karpe-netizen.github.io/atharva-karpe.github.io/og-image.png" />
   <link rel="canonical" href="https://atharva2001karpe-netizen.github.io/atharva-karpe.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <script type="application/ld+json">
@@ -74,7 +78,8 @@
       </nav>
       <div class="nav-right">
         <span class="nav-clock mono" title="Local time in Hyderabad"><span class="pulse"></span><span data-clock>--:--</span> IST</span>
-        <a class="btn btn-pill" href="Atharva_Karpe_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="PDF">Resume</a>
+        <button class="console-btn mono" type="button" data-console aria-label="Open SOQL console (Ctrl+K)" data-cursor="Query"><span>&gt;_</span><kbd>Ctrl K</kbd></button>
+        <a class="btn btn-pill" data-resume href="Atharva_Karpe_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="PDF">Resume</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </div>
@@ -95,15 +100,23 @@
       <div class="hud hud-tl mono"><span>AK — 2026</span><span>Salesforce / Agentforce</span></div>
       <div class="hud hud-tr mono"><span>17.3850° N</span><span>78.4867° E</span></div>
       <div class="container hero-inner">
+        <div class="mode-switch hero-anim" role="group" aria-label="Show this portfolio for" data-active="technical">
+          <span class="ms-label mono">Hiring for</span>
+          <div class="ms-track">
+            <span class="ms-thumb" aria-hidden="true"></span>
+            <button type="button" data-mode-btn="technical" aria-pressed="true" data-cursor="Switch">Technical</button>
+            <button type="button" data-mode-btn="functional" aria-pressed="false" data-cursor="Switch">Techno-functional</button>
+          </div>
+        </div>
         <p class="eyebrow mono hero-anim"><span class="pulse"></span><span data-profile="role">Technical Consultant at Salesforce</span></p>
         <h1 class="hero-title" id="hero-title">
           I design <em>Salesforce</em> solutions, then build them <em class="grad-text">myself.</em>
         </h1>
         <p class="hero-rotator mono hero-anim">Currently shipping <span class="rot" data-rotator>Agentforce agents</span><span class="caret"></span></p>
-        <p class="hero-lede hero-anim">Four years of <strong>Apex, LWC and integrations</strong> for banks and healthcare companies, and now <strong>customer-facing at Salesforce</strong>: I build Agentforce agents, demos and proofs of concept, draw the architecture, and walk enterprise customers through it.</p>
+        <p class="hero-lede hero-anim" id="heroLede">Four years of <strong>Apex, LWC and integrations</strong> for banks and healthcare companies, and now <strong>customer-facing at Salesforce</strong>: I build Agentforce agents, demos and proofs of concept, draw the architecture, and walk enterprise customers through it.</p>
         <div class="hero-ctas hero-anim">
           <a class="btn btn-primary" href="#work" data-magnetic data-cursor="Scroll"><span>See my work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg></a>
-          <a class="btn btn-ghost" href="Atharva_Karpe_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="PDF"><span>Download resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg></a>
+          <a class="btn btn-ghost" data-resume href="Atharva_Karpe_Resume.pdf" target="_blank" rel="noopener" data-magnetic data-cursor="PDF"><span>Download resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg></a>
         </div>
         <dl class="hero-facts" id="heroFacts"></dl>
       </div>
@@ -112,7 +125,7 @@
     </section>
 
     <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee" id="marquee" aria-hidden="true">
       <div class="mq-row" data-dir="1"><div class="mq-track" id="mq1"></div></div>
       <div class="mq-row mq-alt" data-dir="-1"><div class="mq-track" id="mq2"></div></div>
     </div>
@@ -273,6 +286,21 @@
       </div>
     </section>
 
+    <!-- ============ PROOF ============ -->
+    <section class="section proof-sec" id="proof" data-morph="1" data-scene-x="3" data-scene-opacity=".3" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="sec-head split">
+          <div>
+            <span class="sec-index mono">Proof</span>
+            <h2 class="sec-title" id="proof-title" data-split>Don't take my word <em>for it.</em></h2>
+          </div>
+          <p class="sec-note">Everything here can be checked independently.</p>
+        </div>
+        <div class="proof-cards" id="proofCards"></div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
     <!-- ============ RECOGNITION + EDUCATION ============ -->
     <section class="section recog" id="recognition" data-morph="1" data-scene-x="-3" data-scene-opacity=".3" aria-labelledby="rec-title">
       <div class="container">
@@ -319,11 +347,45 @@
       <div class="foot mono">
         <span>&copy; <span id="yr">2026</span> Atharva Karpe</span>
         <span id="footLoc">Hyderabad, India</span>
-        <span>Built with Three.js · GSAP · Lenis</span>
+        <button type="button" class="foot-console" data-console data-cursor="Query">Press <kbd>/</kbd> to query this portfolio in SOQL</button>
         <a href="#hero" class="to-top" data-cursor="Top">Back to top ↑</a>
       </div>
     </div>
     <div class="contact-giant" aria-hidden="true">ATHARVA</div>
   </footer>
+  <!-- ============ OVERLAYS ============ -->
+  <div class="mode-wipe" id="modeWipe" hidden aria-hidden="true">
+    <p class="mono">Tailoring this portfolio for</p>
+    <div class="mw-mask"><b data-wipe-label>Technical roles</b></div>
+  </div>
+
+  <div class="cs" id="caseStudy" role="dialog" aria-modal="true" aria-labelledby="csTitle" hidden>
+    <button type="button" class="cs-close" aria-label="Close case study (Esc)" data-cursor="Close"><span></span><span></span></button>
+    <div class="cs-scroll" data-lenis-prevent><div class="cs-body container"></div></div>
+  </div>
+
+  <div class="console" id="console" role="dialog" aria-modal="true" aria-label="SOQL console" hidden>
+    <div class="con-win">
+      <div class="con-bar mono"><span class="dots"><i></i><i></i><i></i></span><span>atharva-org · SOQL console</span><button type="button" class="con-close" aria-label="Close console">esc</button></div>
+      <div class="con-out mono" data-lenis-prevent aria-live="polite"></div>
+      <form class="con-form mono"><span class="con-prompt">atharva@org:~$</span><input class="con-input" type="text" autocomplete="off" spellcheck="false" aria-label="SOQL query or command" placeholder="SELECT Name FROM Project__c" /></form>
+    </div>
+  </div>
+
+  <div class="ag-dock" id="agent">
+    <button type="button" class="ag-launch" id="agentLauncher" aria-expanded="false" aria-controls="agentPanel" data-cursor="Ask">
+      <span class="ag-orb" aria-hidden="true"></span><span>Ask my agent</span>
+    </button>
+    <div class="ag-panel" id="agentPanel" role="dialog" aria-label="Ask Atharva's agent" aria-hidden="true">
+      <header class="ag-head">
+        <span class="ag-orb" aria-hidden="true"></span>
+        <div><b>Atharva's Agent</b><span class="mono">Grounded in portfolio data · no guessing</span></div>
+        <button type="button" class="ag-close" aria-label="Close agent">×</button>
+      </header>
+      <div class="ag-log" data-lenis-prevent aria-live="polite"></div>
+      <div class="ag-suggest"></div>
+      <form class="ag-form"><input class="ag-input" type="text" autocomplete="off" placeholder="Ask about projects, skills, availability…" aria-label="Your question" /><button type="submit" aria-label="Send">↑</button></form>
+    </div>
+  </div>
 </body>
 </html>

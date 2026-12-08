@@ -23,6 +23,53 @@ export const profile = {
   ],
 };
 
+/* ---------- links: anything left empty stays hidden on the site ---------- */
+export const links = {
+  trailhead: '',        // e.g. https://www.salesforce.com/trailblazer/your-handle
+  certVerify: '',       // Salesforce credential verification URL
+  github: '',           // e.g. https://github.com/your-handle
+  demoVideo: '',        // a 60-90s Loom/YouTube demo of an agent you built in a dev org
+  goatcounter: '',      // e.g. https://yourname.goatcounter.com/count  (privacy-friendly analytics)
+};
+
+/* ---------- real quotes only; the section is hidden while this is empty ----------
+   { quote: '...', name: 'Full name', role: 'Title, Company' } */
+export const testimonials = [];
+
+/* ---------- "Hiring for" modes: share ?for=technical or ?for=functional ---------- */
+export const modeCopy = {
+  technical: {
+    label: 'Technical roles',
+    eyebrow: 'Technical Consultant at Salesforce · Developer & architect track',
+    title: 'I design <em>Salesforce</em> solutions, then build them <em class="grad-text">myself.</em>',
+    lede: 'Four years of <strong>Apex, LWC and integrations</strong> for banks and healthcare companies: trigger frameworks, REST and event-driven integrations, Health Cloud and OmniStudio. Now at Salesforce I build <strong>Agentforce agents and proofs of concept</strong> and review orgs against Well-Architected principles.',
+    rotator: ['Agentforce actions in Apex', 'event-driven integrations', 'LWC component libraries', 'trigger frameworks', 'Well-Architected reviews'],
+    resume: 'Atharva_Karpe_Resume.pdf', // drop a technical-focused PDF in public/ and point here
+    facts: [
+      { value: 4, suffix: '+', label: 'Years building on Salesforce' },
+      { certCount: true, label: 'Salesforce certifications' },
+      { value: 8, label: 'Systems integrated with Salesforce' },
+      { value: 500, suffix: '+', label: 'Enterprise users supported' },
+    ],
+    order: ['hero', 'marquee', 'about', 'results', 'systems', 'work', 'experience', 'toolkit', 'certifications', 'customers', 'proof', 'recognition', 'next'],
+  },
+  functional: {
+    label: 'Techno-functional roles',
+    eyebrow: 'Technical Consultant at Salesforce · Techno-functional track',
+    title: 'I turn business problems into <em>Salesforce</em> solutions <em class="grad-text">that ship.</em>',
+    lede: 'I run <strong>discovery workshops</strong>, map processes to Salesforce capabilities and prove the answer with a <strong>working demo</strong>, then I can build it myself. 50+ client demos at 4.9/5 for banking, healthcare and enterprise customers.',
+    rotator: ['discovery workshops', 'fit-gap analysis', 'demos that win the room', 'Agentforce use cases', 'adoption roadmaps'],
+    resume: 'Atharva_Karpe_Resume.pdf', // drop a techno-functional PDF in public/ and point here
+    facts: [
+      { value: 50, suffix: '+', label: 'Client demos led' },
+      { value: 4.9, decimals: 1, suffix: '/5', label: 'Stakeholder satisfaction' },
+      { certCount: true, label: 'Salesforce certifications' },
+      { text: 'Award', label: 'Customer Success Award' },
+    ],
+    order: ['hero', 'marquee', 'about', 'customers', 'results', 'work', 'systems', 'experience', 'certifications', 'proof', 'toolkit', 'recognition', 'next'],
+  },
+};
+
 export const facts = [
   { value: 4, suffix: '+', label: 'Years building on Salesforce' },
   { value: 8, suffix: '', label: 'Salesforce certifications', certCount: true },
@@ -302,3 +349,204 @@ export const heading = {
     ['AI on the platform', 'Agentforce designed in, not bolted on.'],
   ],
 };
+
+/* ---------- case-study deep dives (same order as `projects`) ----------
+   stakeholders: who was in the room. VERIFY these against your memory.
+   code: an ILLUSTRATIVE snippet of the pattern used, never client code.
+   reflection: "what I'd do differently", in your own words. Hidden while empty. */
+export const caseDetails = [
+  {
+    stakeholders: ['Complaints operations leads', 'Compliance (FCA obligations)', 'Service agents and team leads', 'Client IT'],
+    reflection: '',
+    code: { lang: 'apex', file: 'ComplaintMilestoneMonitor.cls', src: `// Illustrative pattern: escalate complaints approaching an FCA milestone breach
+public with sharing class ComplaintMilestoneMonitor implements Schedulable {
+    public void execute(SchedulableContext ctx) {
+        Datetime warnAt = System.now().addHours(24);
+        List<CaseMilestone> atRisk = [
+            SELECT CaseId, MilestoneType.Name, TargetDate
+            FROM CaseMilestone
+            WHERE IsCompleted = false
+              AND IsViolated = false
+              AND TargetDate <= :warnAt
+              AND Case.RecordType.DeveloperName = 'Complaint'
+            WITH USER_MODE
+        ];
+        List<Case> toEscalate = new List<Case>();
+        for (CaseMilestone m : atRisk) {
+            toEscalate.add(new Case(Id = m.CaseId, Priority = 'High'));
+        }
+        update as user toEscalate;
+    }
+}` },
+  },
+  {
+    stakeholders: ['Business process owners', 'Customer IT and architects', 'Salesforce Account Executives and Solution Engineers'],
+    reflection: '',
+    code: { lang: 'apex', file: 'GetOrderStatusAction.cls', src: `// Illustrative pattern: an Apex action an Agentforce agent can call
+public with sharing class GetOrderStatusAction {
+    public class Request {
+        @InvocableVariable(required=true description='Order number the customer gave')
+        public String orderNumber;
+    }
+    public class Response {
+        @InvocableVariable(description='Status summary for the agent to relay')
+        public String summary;
+    }
+
+    @InvocableMethod(label='Get Order Status' description='Looks up an order and returns its status')
+    public static List<Response> run(List<Request> requests) {
+        Set<String> numbers = new Set<String>();
+        for (Request r : requests) numbers.add(r.orderNumber);
+
+        Map<String, Order> byNumber = new Map<String, Order>();
+        for (Order o : [SELECT OrderNumber, Status FROM Order
+                        WHERE OrderNumber IN :numbers WITH USER_MODE]) {
+            byNumber.put(o.OrderNumber, o);
+        }
+
+        List<Response> out = new List<Response>();
+        for (Request r : requests) {
+            Order o = byNumber.get(r.orderNumber);
+            Response res = new Response();
+            res.summary = (o == null)
+                ? 'No order found for ' + r.orderNumber
+                : 'Order ' + o.OrderNumber + ' is ' + o.Status;
+            out.add(res);
+        }
+        return out;
+    }
+}` },
+  },
+  {
+    stakeholders: ['Customer onboarding operations', 'Risk and compliance', 'KYC vendor technical teams'],
+    reflection: '',
+    code: { lang: 'apex', file: 'KycFacade.cls', src: `// Illustrative pattern: one Facade, one Strategy per KYC provider
+public interface KycProvider {
+    KycResult verify(Account customer);
+}
+
+public with sharing class KycFacade {
+    private static final Map<String, Type> PROVIDERS = new Map<String, Type>{
+        'ProviderA' => ProviderAKyc.class,
+        'ProviderB' => ProviderBKyc.class
+    };
+
+    public static KycResult verify(Account customer, String providerKey) {
+        Type t = PROVIDERS.get(providerKey);
+        if (t == null) throw new KycException('Unknown provider: ' + providerKey);
+        KycProvider provider = (KycProvider) t.newInstance();
+        return provider.verify(customer); // callers never see provider details
+    }
+}
+
+public with sharing class ProviderAKyc implements KycProvider {
+    public KycResult verify(Account customer) {
+        HttpRequest req = new HttpRequest();
+        req.setEndpoint('callout:ProviderA_KYC/v1/verify'); // Named Credential
+        req.setMethod('POST');
+        req.setBody(JSON.serialize(new Map<String, Object>{ 'name' => customer.Name }));
+        HttpResponse res = new Http().send(req);
+        return KycResult.fromJson(res.getBody());
+    }
+}` },
+  },
+  {
+    stakeholders: ['Loan officers', 'Lending platform vendor', 'Client IT and security (OAuth set-up)'],
+    reflection: '',
+    code: { lang: 'apex', file: 'LoanApplicationSync.cls', src: `// Illustrative pattern: push an application to the lending platform over REST
+public with sharing class LoanApplicationSync implements Queueable, Database.AllowsCallouts {
+    private final Id applicationId;
+    public LoanApplicationSync(Id applicationId) { this.applicationId = applicationId; }
+
+    public void execute(QueueableContext ctx) {
+        Opportunity app = [SELECT Id, Amount, Account.Name FROM Opportunity
+                           WHERE Id = :applicationId WITH USER_MODE];
+
+        HttpRequest req = new HttpRequest();
+        req.setEndpoint('callout:Lending_Platform/api/applications'); // OAuth 2.0 via Named Credential
+        req.setMethod('POST');
+        req.setHeader('Content-Type', 'application/json');
+        req.setBody(JSON.serialize(new Map<String, Object>{
+            'externalId' => app.Id,
+            'applicant'  => app.Account.Name,
+            'amount'     => app.Amount
+        }));
+
+        HttpResponse res = new Http().send(req);
+        if (res.getStatusCode() >= 300) {
+            throw new CalloutException('Lending sync failed: ' + res.getStatus());
+        }
+    }
+}` },
+  },
+  {
+    stakeholders: ['Brokers and end customers', 'Support team', 'Knowledge managers'],
+    reflection: '',
+    code: { lang: 'js', file: 'selfServiceCase.js', src: `// Illustrative pattern: deflect first, then open a case (Experience Cloud LWC)
+import { LightningElement } from 'lwc';
+import { createRecord } from 'lightning/uiRecordApi';
+import searchArticles from '@salesforce/apex/KnowledgeSearch.search';
+
+export default class SelfServiceCase extends LightningElement {
+    subject = '';
+    suggestions = [];
+
+    async handleSubject(event) {
+        this.subject = event.target.value;
+        // Suggest Knowledge articles while the user types
+        this.suggestions = this.subject.length > 3
+            ? await searchArticles({ term: this.subject })
+            : [];
+    }
+
+    async submit() {
+        await createRecord({
+            apiName: 'Case',
+            fields: { Subject: this.subject, Origin: 'Portal' }
+        });
+        this.dispatchEvent(new CustomEvent('casecreated'));
+    }
+}` },
+  },
+  {
+    stakeholders: ['Care coordinators', 'EHR and lab system owners', 'Clinical operations'],
+    reflection: '',
+    code: { lang: 'apex', file: 'FhirObservationMapper.cls', src: `// Illustrative pattern: map a FHIR Observation (lab result) to a Salesforce record
+public with sharing class FhirObservationMapper {
+    public static Lab_Result__c toRecord(Map<String, Object> fhir, Id patientId) {
+        Map<String, Object> code = (Map<String, Object>) fhir.get('code');
+        Map<String, Object> qty  = (Map<String, Object>) fhir.get('valueQuantity');
+
+        return new Lab_Result__c(
+            Patient__c  = patientId,
+            Test_Name__c = (String) code.get('text'),
+            Value__c    = (Decimal) qty.get('value'),
+            Unit__c     = (String) qty.get('unit'),
+            Status__c   = (String) fhir.get('status')
+        );
+    }
+}` },
+  },
+  {
+    stakeholders: ['Enterprise (.NET) application team', 'Data owners', 'Integration architects'],
+    reflection: '',
+    code: { lang: 'apex', file: 'AccountChangeTrigger.trigger', src: `// Illustrative pattern: react to Change Data Capture, fan out a Platform Event
+trigger AccountChangeTrigger on AccountChangeEvent (after insert) {
+    List<Account_Sync__e> events = new List<Account_Sync__e>();
+
+    for (AccountChangeEvent change : Trigger.new) {
+        EventBus.ChangeEventHeader header = change.ChangeEventHeader;
+        if (header.changeType != 'CREATE' && header.changeType != 'UPDATE') continue;
+
+        for (String recordId : header.recordIds) {
+            events.add(new Account_Sync__e(
+                Record_Id__c      = recordId,
+                Change_Type__c    = header.changeType,
+                Changed_Fields__c = String.join(header.changedFields, ',')
+            ));
+        }
+    }
+    if (!events.isEmpty()) EventBus.publish(events); // .NET subscribers listen on the bus
+}` },
+  },
+];

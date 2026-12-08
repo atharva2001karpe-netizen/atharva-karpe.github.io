@@ -1,4 +1,4 @@
-﻿import * as THREE from 'three';
+import * as THREE from 'three';
 import gsap from 'gsap';
 import { vertexShader, fragmentShader } from './shaders.js';
 import { buildShapes, buildRandoms } from './shapes.js';
@@ -115,7 +115,7 @@ export class ParticleScene {
     const v = Math.min(Math.abs(this.velocity) / 40, 1);
     u.uVelocity.value += (v - u.uVelocity.value) * 0.08;
 
-    // Pointer â†’ world position on the z = 0 plane.
+    // Pointer → world position on the z = 0 plane.
     const p = this.pointer;
     p.x += (p.tx - p.x) * 0.08;
     p.y += (p.ty - p.y) * 0.08;
