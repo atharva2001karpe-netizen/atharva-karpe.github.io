@@ -40,7 +40,7 @@
 .hud-tl { bottom: 36px; left: 50%; transform: translateX(-50%); flex-direction: row; gap: 18px; }
 .hud-tr { top: 96px; right: var(--gutter); text-align: right; }
 .hud-br { bottom: 36px; right: var(--gutter); text-align: right; }
-.scroll-cue { position: absolute; left: var(--gutter); bottom: 36px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; }
+.scroll-cue { position: absolute; z-index: 1; left: var(--gutter); bottom: 36px; display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 11px; }
 .sc-line { width: 1px; height: 46px; background: var(--line-2); overflow: hidden; position: relative; }
 .sc-line i { position: absolute; left: 0; top: 0; width: 100%; height: 40%; background: var(--cyan); animation: cue 2s var(--ease) infinite; }
 @keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(260%); } }
@@ -400,3 +400,46 @@
 .to-top:hover { color: var(--cyan); }
 .contact-giant { font-size: 25vw; font-weight: 600; letter-spacing: -0.07em; line-height: 0.78; text-align: center; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.08); background: linear-gradient(180deg, rgba(77, 124, 255, 0.22), transparent 80%); -webkit-background-clip: text; background-clip: text; user-select: none; margin-top: 20px; }
 @media (max-width: 760px) { .contact-links { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------- hero black hole */
+/* Ray-traced backdrop. Hidden until JS mounts it (.has-bh), then Motion fades it up.
+   The bottom edge dissolves into the page so the hero has no hard seam. */
+.hero-bh {
+  position: absolute; top: 0; left: 0; right: 0; height: min(100%, 100lvh); /* never wider than one screen: no rays wasted below the fold */ z-index: 0; pointer-events: none; opacity: 0; background: #000;
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
+}
+.hero-bh canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transform-origin: 82% 42%; }
+.no-bh .hero-bh { display: none; }
+.hero-inner { position: relative; z-index: 1; }
+@media (max-width: 767px) { .hero-bh canvas { transform-origin: 68% 13%; } }
+
+/* Spring press feedback (Motion springs --press from its resting value of 1).
+   `scale` composes with the magnetic translate() GSAP writes into `transform`;
+   !important because GSAP also writes an inline `scale: none` reset. */
+.btn, .ms-track button, .menu-btn, .copy-btn, .console-btn, .code-copy, .con-ex, .case-open,
+.ag-launch, .ag-close, .cs-close, .con-close, .mail, .to-top, .ag-suggest button, [data-press] { --press: 1; scale: var(--press) !important; }
+
+/* ---------------------------------------------------------- UX pass fixes */
+/* Phone timeline: a plain 1fr column can't shrink below its longest word,
+   which pushed role cards 40px past the screen edge (horizontal scroll). */
+@media (max-width: 900px) {
+  .role { grid-template-columns: minmax(0, 1fr); }
+  .role-card { min-width: 0; overflow-wrap: break-word; }
+}
+/* Role cards slide in from the side; until they do, that offset must not widen the page. */
+.experience { overflow-x: clip; }
+
+/* Touch targets: at least 44px tall on touch screens (WCAG 2.5.5 / Apple HIG).
+   Text-only links keep their look; padding grows the hit area, negative
+   margin keeps the layout where it was. */
+@media (pointer: coarse) {
+  .ms-track button, .map-picker button, .copy-btn { min-height: 44px; }
+  .ag-close, .ag-form button[type=submit], .ag-launch { min-width: 44px; min-height: 44px; }
+  .ag-suggest button { min-height: 44px; }
+  .foot-console, .to-top, .brand { display: inline-flex; align-items: center; min-height: 44px; padding-block: 12px; margin-block: -12px; }
+}
+
+/* The black hole runs behind the nav on phones: give its controls a dark,
+   frosted backing so their labels keep their contrast over the bright disc. */
+.has-bh .nav .btn-pill, .has-bh .menu-btn { background-color: rgba(5, 6, 10, 0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }

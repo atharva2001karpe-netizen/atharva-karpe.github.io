@@ -133,6 +133,9 @@ export class ParticleScene {
     g.position.x = this.state.offsetX * this.xScale;
     g.position.y = Math.sin(t * 0.4) * 0.08;
 
+    // Invisible (the hero black hole owns the screen): skip the draw entirely.
+    if (u.uOpacity.value < 0.004) { if (!this.blank) { this.renderer.clear(); this.blank = true; } return; }
+    this.blank = false;
     this.renderer.render(this.scene, this.camera);
   }
 }

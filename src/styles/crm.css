@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Customer 360 — CRM records in orbit around the hero black hole
+   ========================================================================== */
+
+.crm-orbit {
+  position: absolute; top: 0; left: 0; right: 0; height: min(100%, 100lvh);
+  z-index: 1; pointer-events: none; opacity: 0; transition: opacity .6s;
+}
+.crm-orbit.is-on { opacity: 1; }
+.no-bh .crm-orbit { display: none; }
+
+/* --- ring around the event horizon -------------------------------------- */
+.co-ring, .co-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.co-ring { opacity: 0; }
+.co-ring-line { fill: none; stroke: rgba(160, 200, 255, .16); stroke-width: 1; }
+.co-ring-dash {
+  fill: none; stroke: rgba(34, 211, 238, .5); stroke-width: 1.2; stroke-dasharray: 2 10 40 10;
+  transform-origin: var(--cx) var(--cy); animation: co-spin 48s linear infinite reverse;
+}
+.co-hint { fill: rgba(191, 244, 255, .62); font-family: var(--f-mono); font-size: 9px; letter-spacing: .22em; animation: co-blink 2.4s infinite; }
+.co-ring > text:not(.co-hint) {
+  fill: rgba(220, 232, 255, .5); font-family: var(--f-mono); letter-spacing: .32em; font-weight: 500;
+  transform-origin: var(--cx) var(--cy); animation: co-spin 90s linear infinite;
+}
+@keyframes co-spin { to { transform: rotate(360deg); } }
+
+/* --- wires: base line + a pulse riding it into the core ------------------ */
+.co-wires { opacity: 0; }
+.co-wire { fill: none; stroke: url(#coWireGrad); stroke-opacity: .28; stroke-width: 1; }
+.co-pulse {
+  fill: none; stroke: #bff4ff; stroke-width: 1.6; stroke-linecap: round;
+  stroke-dasharray: 18 600; stroke-dashoffset: 618; filter: drop-shadow(0 0 4px #22d3ee);
+  animation: co-flow 2.7s cubic-bezier(.55, 0, .35, 1) infinite;
+}
+@keyframes co-flow { to { stroke-dashoffset: 0; } }
+.co-node { fill: #0b1020; stroke: #22d3ee; stroke-width: 1.2; }
+.co-node-core { fill: #22d3ee; stroke: none; filter: drop-shadow(0 0 6px #22d3ee); }
+
+/* --- glass record cards --------------------------------------------------- */
+.co-card, .co-bus {
+  --glow: 0;
+  /* Motion layer: reveal, parallax, spaghettification and recoil each own their
+     variables and compose here, so no effect overwrites another. */
+  --in: 0; --px: 0px; --py: 0px; --kx: 0px; --ky: 0px;
+  --sx: 0px; --sy: 0px; --a: 0rad; --st: 0; --sb: 0px; --fade: 1;
+  --s: calc(.9 + .1 * var(--in));
+  position: absolute; width: clamp(196px, 15.5vw, 236px); padding: 13px 14px 12px;
+  border-radius: 14px;
+  opacity: calc(min(var(--in), 1) * var(--fade));
+  filter: blur(calc(max(0px, (1 - var(--in)) * 10px) + var(--sb)));
+  transform:
+    translate3d(calc(var(--px) + var(--kx) + var(--sx)), calc(var(--py) + var(--ky) + var(--sy) + (1 - var(--in)) * 18px), 0)
+    rotate(var(--a)) scale(calc(var(--s) * (1 + var(--st))), calc(var(--s) * (1 - min(var(--st), 1) * .75))) rotate(calc(-1 * var(--a)));
+  background: linear-gradient(160deg, rgba(22, 30, 54, .72), rgba(8, 10, 20, .78));
+  border: 1px solid rgba(140, 180, 255, .16);
+  box-shadow:
+    0 18px 50px -12px rgba(0, 0, 0, .7),
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 0 calc(var(--glow) * 34px) calc(var(--glow) * 2px) rgba(34, 211, 238, calc(var(--glow) * .55));
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  will-change: transform, opacity;
+}
+/* HUD corner brackets */
+.co-card::before, .co-card::after, .co-bus::before, .co-bus::after {
+  content: ''; position: absolute; width: 10px; height: 10px; border: 1.5px solid rgba(34, 211, 238, .75);
+}
+.co-card::before, .co-bus::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; }
+.co-card::after, .co-bus::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; }
+
+.co-head { display: flex; align-items: center; gap: 7px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8fa3c8; }
+.co-ico { width: 7px; height: 7px; border-radius: 2px; background: var(--grad); box-shadow: 0 0 8px rgba(34, 211, 238, .6); }
+.co-live, .co-amt { margin-left: auto; color: #5eead4; letter-spacing: .1em; }
+.co-live::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #5eead4; margin-right: 5px; vertical-align: 1px; animation: co-blink 1.6s infinite; }
+@keyframes co-blink { 50% { opacity: .25; } }
+.co-amt { color: var(--ink); font-family: var(--f-sans); font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+.co-title { margin-top: 8px; font-size: 14.5px; font-weight: 500; color: var(--ink); letter-spacing: -.01em; line-height: 1.25; }
+.crm-orbit [data-co] { display: inline-block; }
+.crm-orbit .co-stats b { display: block; }
+.crm-orbit .co-stages { display: grid; }
+.co-title[data-co], .co-who[data-co], .co-stage[data-co] { display: block; }
+
+.co-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.co-stats b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.co-stats span { font-size: 9px; color: #7c89a8; letter-spacing: .06em; text-transform: uppercase; }
+.co-spark { margin-top: 8px; height: 26px; }
+.co-spark svg { width: 100%; height: 100%; overflow: visible; }
+.co-spark path { fill: none; stroke: url(#coWireGrad); stroke: #22d3ee; stroke-width: 1.5; filter: drop-shadow(0 0 4px rgba(34, 211, 238, .7)); transition: d .6s; }
+
+.co-status { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.co-chip { font-size: 10.5px; padding: 4px 9px; border-radius: 999px; letter-spacing: .06em; border: 1px solid; transition: color .4s, border-color .4s, background-color .4s; }
+.co-chip[data-state="new"] { color: #fbbf24; border-color: rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .08); }
+.co-chip[data-state="work"] { color: #a78bfa; border-color: rgba(167, 139, 250, .5); background: rgba(167, 139, 250, .1); }
+.co-chip[data-state="done"] { color: #5eead4; border-color: rgba(94, 234, 212, .5); background: rgba(94, 234, 212, .1); }
+.co-time { font-size: 11px; color: #8fa3c8; }
+.co-who { margin-top: 8px; font-size: 10.5px; color: #8fa3c8; }
+
+.co-stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 11px; }
+.co-stages i { height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .08); transition: background .5s, box-shadow .5s; }
+.co-stages i.on { background: linear-gradient(90deg, #4d7cff, #22d3ee); }
+.co-stages i.cur { background: #22d3ee; box-shadow: 0 0 10px #22d3ee; animation: co-blink 1.2s infinite; }
+.co-opp[data-won="true"] .co-stages i { background: #5eead4; box-shadow: 0 0 8px rgba(94, 234, 212, .7); animation: none; }
+.co-opp[data-won="true"] .co-stage { color: #5eead4; }
+.co-stage { margin-top: 7px; font-size: 10.5px; color: #8fa3c8; letter-spacing: .06em; }
+
+/* --- event bus ----------------------------------------------------------- */
+.co-bus { width: clamp(230px, 19vw, 290px); }
+.co-dot { width: 7px; height: 7px; border-radius: 50%; background: #a78bfa; box-shadow: 0 0 10px #a78bfa; }
+.co-feed { list-style: none; margin-top: 9px; display: grid; gap: 5px; min-height: 86px; }
+.co-feed li { display: grid; grid-template-columns: auto auto 1fr auto; gap: 6px; align-items: baseline; font-size: 10.5px; white-space: nowrap; overflow: hidden; }
+.co-feed li:nth-child(n+2) { opacity: .62; }
+.co-feed li:nth-child(n+3) { opacity: .4; }
+.co-feed li:nth-child(n+4) { opacity: .22; }
+.ev-src { color: #c4d4ff; }
+.ev-arrow { color: #22d3ee; }
+.ev-dst { color: #8fa3c8; overflow: hidden; text-overflow: ellipsis; }
+.ev-ms { color: #5eead4; }
+
+/* --- positions around the hole (desktop) -------------------------------- */
+.co-account { left: 55.5%; top: 12%; }
+.co-case    { right: 2.2%; top: 13%; }
+.co-opp     { left: 57%; top: 69%; }
+.co-bus     { right: 2.2%; top: 70%; }
+.has-bh .hud-tr { display: none; }
+
+/* --- gravitational-wave shockwave --------------------------------------- */
+.co-wave { fill: none; stroke: #bff4ff; filter: drop-shadow(0 0 6px #22d3ee) drop-shadow(0 0 18px rgba(167, 139, 250, .6)); }
+.co-wave-1 { stroke: #22d3ee; }
+.co-wave-2 { stroke: #a78bfa; }
+
+/* Phones: the ring text would run through the nav; keep the ring lines and the hint. */
+@media (max-width: 767px) { .co-ring > text:not(.co-hint) { display: none; } }
+/* Not enough room beside the copy: keep only the ring. */
+@media (max-width: 1099px) { .co-card, .co-bus, .co-wires { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .co-hint { display: none; }
+  .co-ring > text, .co-ring-dash, .co-pulse, .co-live::before, .co-stages i.cur { animation: none; }
+  .crm-orbit .co-card, .crm-orbit .co-bus { --in: 1; }
+  .co-ring, .co-wires { opacity: 1; }
+}

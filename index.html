@@ -96,7 +96,39 @@
   <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="hero" data-morph="0" data-scene-x="2.6" data-scene-opacity="1" aria-labelledby="hero-title">
+    <section class="hero" id="hero" data-morph="0" data-scene-x="2.6" data-scene-opacity="0" aria-labelledby="hero-title">
+      <div class="hero-bh" aria-hidden="true"><canvas></canvas></div>
+      <!-- Customer 360: illustrative CRM records orbiting the black hole. Decorative; the real content is in the copy. -->
+      <div class="crm-orbit" aria-hidden="true">
+        <svg class="co-wires"></svg>
+        <svg class="co-ring"><defs><path id="coRingPath" d=""/></defs><circle class="co-ring-line"/><circle class="co-ring-dash"/><text><textPath href="#coRingPath">CUSTOMER 360 · ACCOUNTS · CONTACTS · CASES · OPPORTUNITIES · AGENTFORCE · DATA CLOUD · FLOWS · APEX · </textPath></text></svg>
+        <div class="co-card co-account" data-wire="right">
+          <div class="co-head mono"><i class="co-ico"></i>Account<span class="co-live">live</span></div>
+          <p class="co-title">Meridian Health Group</p>
+          <div class="co-stats">
+            <div><b data-co="health">92</b><span class="mono">health</span></div>
+            <div><b data-co="cases">3</b><span class="mono">open cases</span></div>
+            <div><b data-co="seg">14</b><span class="mono">segments</span></div>
+          </div>
+          <div class="co-spark"><svg viewBox="0 0 120 26" preserveAspectRatio="none"><path data-co="spark" d=""/></svg></div>
+        </div>
+        <div class="co-card co-case" data-wire="left">
+          <div class="co-head mono"><i class="co-ico"></i>Case <span data-co="caseno">00042317</span></div>
+          <p class="co-title" data-co="casesubj">Card blocked after KYC check</p>
+          <div class="co-status"><span class="co-chip mono" data-co="status">New</span><span class="co-time mono" data-co="ctime">00:00</span></div>
+          <p class="co-who mono" data-co="who">Web-to-Case · routing</p>
+        </div>
+        <div class="co-card co-opp" data-wire="top">
+          <div class="co-head mono"><i class="co-ico"></i>Opportunity<span class="co-amt" data-co="amt">$240K</span></div>
+          <p class="co-title" data-co="oppname">KYC platform rollout</p>
+          <div class="co-stages" data-co="stages"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="co-stage mono" data-co="stage">Prospecting</p>
+        </div>
+        <div class="co-bus">
+          <div class="co-head mono"><i class="co-dot"></i>Event bus<span class="co-live">streaming</span></div>
+          <ol class="co-feed mono" data-co="feed"></ol>
+        </div>
+      </div>
       <div class="hud hud-tl mono"><span>AK — 2026</span><span>Salesforce / Agentforce</span></div>
       <div class="hud hud-tr mono"><span>17.3850° N</span><span>78.4867° E</span></div>
       <div class="container hero-inner">

@@ -16,6 +16,8 @@ import { initialMode, applyMode, initModeSwitch } from './js/features/mode.js';
 import { initCaseStudies } from './js/features/case-study.js';
 import { initAgent } from './js/features/agent.js';
 import { initConsole } from './js/features/console.js';
+import { initBlackHoleHero, revealBlackHole, initPressFeedback } from './js/features/blackhole-hero.js';
+import { initCrmOrbit } from './js/features/crm-orbit.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -40,6 +42,11 @@ function initAnalytics() {
   document.head.appendChild(s);
 }
 
+/** How bright the particles are in the hero: 0 while the black hole owns it. */
+function heroSceneOpacity() {
+  return parseFloat(document.getElementById('hero')?.dataset.sceneOpacity ?? '1');
+}
+
 async function boot() {
   // 1. Content into the shell, tailored to the hiring mode (URL > saved > default).
   renderAll();
@@ -58,6 +65,11 @@ async function boot() {
   }
   if (!app.scene) document.documentElement.classList.add('no-webgl');
 
+  // The hero's ray-traced black hole. Runs under reduced motion too, as a still.
+  await initBlackHoleHero({ reduce });
+  // Customer 360: CRM records orbiting the hole (only when the hole is running).
+  app.orbit = initCrmOrbit({ reduce });
+
   // 3. Smooth scroll, feeding scroll velocity into the particles.
   app.lenis = initSmoothScroll({ reduce, onScroll: (e) => app.scene?.setVelocity(e.velocity || 0) });
   lockScroll('boot');
@@ -74,6 +86,7 @@ async function boot() {
   initCaseStudies();
   initAgent();
   initConsole();
+  initPressFeedback({ reduce });
   initAnalytics();
 
   const copy = document.getElementById('copyMail');
@@ -101,7 +114,9 @@ async function boot() {
   await runPreloader({ reduce });
   document.documentElement.classList.add('is-ready');
   unlockScroll('boot');
-  app.scene?.fadeTo(1, 2.4);
+  app.scene?.fadeTo(heroSceneOpacity(), 2.4);
+  revealBlackHole({ reduce });
+  app.orbit?.reveal();
   heroIntro({ reduce });
 
   // Fonts change line lengths, so re-measure once they've settled.

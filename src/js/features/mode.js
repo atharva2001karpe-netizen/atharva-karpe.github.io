@@ -90,7 +90,7 @@ async function switchMode(mode) {
   ScrollTrigger.refresh();
   app.scene?.morphTo(0);
   app.scene?.moveTo(2.6);
-  app.scene?.fadeTo(1);
+  app.scene?.fadeTo(parseFloat(document.getElementById('hero')?.dataset.sceneOpacity ?? '1'));
   document.dispatchEvent(new CustomEvent('mode:change', { detail: mode }));
 
   await gsap.to('[data-wipe-label]', { yPercent: -100, duration: 0.4, ease: 'expo.in', delay: 0.25 });
